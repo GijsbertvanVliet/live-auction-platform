@@ -5,7 +5,7 @@ use common::BIDS_TOPIC;
 async fn main() {
     println!("Bids topic is {}.", BIDS_TOPIC);
 
-    let app = Router::new().route("/keepAlive", get( health ));
+    let app = Router::new().route("/keepAlive", get(health));
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:8081").await.unwrap();
     axum::serve(listener, app).await.unwrap();
