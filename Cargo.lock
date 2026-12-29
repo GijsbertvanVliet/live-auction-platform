@@ -3,5 +3,19 @@
 version = 4
 
 [[package]]
-name = "live-auction-platform"
+name = "api"
 version = "0.1.0"
+dependencies = [
+ "common",
+]
+
+[[package]]
+name = "common"
+version = "0.1.0"
+
+[[package]]
+name = "processor"
+version = "0.1.0"
+dependencies = [
+ "common",
+]
