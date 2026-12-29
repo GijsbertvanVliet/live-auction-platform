@@ -1,3 +1,5 @@
+use common::BIDS_TOPIC;
+
 fn main() {
-    println!("Hello, world!");
+    println!("Bids topic is {}.", BIDS_TOPIC);
 }
