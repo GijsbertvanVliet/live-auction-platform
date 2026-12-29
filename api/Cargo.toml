@@ -7,3 +7,4 @@ edition = "2024"
 common = { version = "0.1.0", path = "../common" }
 axum = { version = "0.8.9", features = ["macros"] }
 tokio = { workspace = true, features = ["signal", "net"] }
+serde = { version = "1.0.230", features = ["derive"] }
