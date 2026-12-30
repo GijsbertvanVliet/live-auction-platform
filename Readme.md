@@ -22,3 +22,4 @@ An api with a postgres backend is used to store and get information about lots a
 - [Testcontainers](https://docs.rs/testcontainers/latest/testcontainers/) for spinning up docker containers in integration tests.
 - [Time](https://crates.io/crates/time) for dealing with times.
 - [Sqlx](https://docs.rs/sqlx/latest/sqlx/) for postgres connections.
+- [Config](https://docs.rs/config/latest/config/) for application configuration.
