@@ -5,8 +5,15 @@ use config::get_config;
 use http::router;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() {
     tracing_subscriber::fmt().json().init();
+    if let Err(err) = run().await {
+        tracing::error!(error = ?err, "api failed");
+        std::process::exit(1);
+    }
+}
+
+async fn run() -> anyhow::Result<()> {
     let api_config = get_config()?;
     let app = router();
 
