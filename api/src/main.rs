@@ -11,6 +11,7 @@ async fn main() -> anyhow::Result<()> {
     let app = router();
 
     let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{}", api_config.port)).await?;
+    tracing::info!(port = api_config.port, "api listening");
     axum::serve(listener, app).await?;
     Ok(())
 }
