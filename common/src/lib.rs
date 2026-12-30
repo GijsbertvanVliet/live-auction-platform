@@ -1,3 +1,5 @@
+pub mod config;
+
 pub const BIDS_TOPIC: &str = "bids";
 
 pub fn add(left: u64, right: u64) -> u64 {

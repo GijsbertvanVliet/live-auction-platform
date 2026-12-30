@@ -1,19 +1,24 @@
+pub mod config;
+
 use axum::extract::{Json, Path, Query};
 use axum::{Router, routing::get, routing::post};
 use common::BIDS_TOPIC;
+use config::get_config;
 
 #[tokio::main]
-async fn main() {
+async fn main() -> anyhow::Result<()> {
     println!("Bids topic is {}.", BIDS_TOPIC);
 
+    let api_config = get_config()?;
     let app = Router::new()
         .route("/keep-alive", get(health))
         .route("/hello/from/query", get(name_from_query))
         .route("/hello/from/body", post(name_from_post_body))
         .route("/hello/from/path/{name}", get(name_from_path));
 
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:8081").await.unwrap();
-    axum::serve(listener, app).await.unwrap();
+    let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{}", api_config.port)).await?;
+    axum::serve(listener, app).await?;
+    Ok(())
 }
 
 #[axum::debug_handler]
