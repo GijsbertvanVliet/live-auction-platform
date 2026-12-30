@@ -1,4 +1,4 @@
-pub mod config;
+mod config;
 
 use axum::extract::{Json, Path, Query};
 use axum::{Router, routing::get, routing::post};
@@ -24,7 +24,7 @@ async fn health() -> &'static str {
 }
 
 #[derive(serde::Deserialize)]
-struct HelloQuery {
+struct HelloRequest {
     name: String,
 }
 
@@ -34,12 +34,12 @@ struct HelloResponse {
 }
 
 #[axum::debug_handler]
-async fn name_from_query(Query(params): Query<HelloQuery>) -> Json<HelloResponse> {
+async fn name_from_query(Query(params): Query<HelloRequest>) -> Json<HelloResponse> {
     create_hello_message(&params.name)
 }
 
 #[axum::debug_handler]
-async fn name_from_post_body(Json(payload): Json<HelloQuery>) -> Json<HelloResponse> {
+async fn name_from_post_body(Json(payload): Json<HelloRequest>) -> Json<HelloResponse> {
     create_hello_message(&payload.name)
 }
 
