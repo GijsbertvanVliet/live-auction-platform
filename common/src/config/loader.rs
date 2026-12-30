@@ -39,7 +39,7 @@ mod tests {
     #[test]
     fn get_config_from_file() -> Result<(), ConfigError> {
         let path = concat!(env!("CARGO_MANIFEST_DIR"), "/test-resources/test_config.toml");
-        let config = load::<ApplicationConfig>(path)?;
+        let config = load_with_vars::<ApplicationConfig>(path, Some(Map::new()))?;
         let expected = ApplicationConfig { api: ApiConfig { port: 8080 } };
         assert_eq!(config, expected);
         Ok(())
