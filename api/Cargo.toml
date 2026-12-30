@@ -8,5 +8,4 @@ axum = { workspace = true }
 tokio = { workspace = true, features = ["net"] }
 serde = { workspace = true }
 anyhow = { workspace = true }
-
-common = { version = "0.1.0", path = "../common" }
+common = { workspace = true }
