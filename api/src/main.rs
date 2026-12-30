@@ -2,13 +2,10 @@ pub mod config;
 
 use axum::extract::{Json, Path, Query};
 use axum::{Router, routing::get, routing::post};
-use common::BIDS_TOPIC;
 use config::get_config;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    println!("Bids topic is {}.", BIDS_TOPIC);
-
     let api_config = get_config()?;
     let app = Router::new()
         .route("/keep-alive", get(health))
